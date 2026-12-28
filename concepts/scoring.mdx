@@ -1,7 +1,7 @@
 ---
 title: "How PokPok Scores Are Calculated"
 sidebarTitle: "Scoring"
-description: "Every PokPok score with its formula, range and bands: the POKPOK Brand Perception Score (0.6 × HI + 0.4 × AI), the HI and AI perception scores, the 60/40 marker alignment, category saturation and distinctiveness."
+description: "Every PokPok score with its formula, range and bands: the POKPOK Brand Perception Score (0.4 × HI + 0.6 × AI + 0.2 × alignment, at most 100), the HI and AI perception scores, the 60/40 marker alignment, category saturation and distinctiveness."
 ---
 
 <div className="pok-lead">
@@ -15,7 +15,7 @@ description: "Every PokPok score with its formula, range and bands: the POKPOK B
 
   | Score | The question | Range | Where you see it |
   |---|---|---|---|
-  | **POKPOK Brand Perception Score** | How is the brand read, human and AI combined? (0.6 × HI + 0.4 × AI) | 0–100 | Brand Perception Truth |
+  | **POKPOK Brand Perception Score** | How is the brand read, human and AI combined? (0.4 × HI + 0.6 × AI + 0.2 × alignment, at most 100) | 0–100 | Brand Perception Truth |
   | **HI score** | How does the page land on people? | 0–100 | Brand Perception Truth, Category Perception Truth (PDP) |
   | **AI score** | Can AI find, read, know, trust and act on the page? | 0–100 | Brand Perception Truth |
   | **Marker alignment %** | Does one read of a marker match the other? | 0–100% | Brand Perception Truth, Brand Alignment Truth |
@@ -56,7 +56,7 @@ description: "Every PokPok score with its formula, range and bands: the POKPOK B
   | 0–19 | WORD SOUP | NO RECEIPTS |
 
   <Note>
-    The HI and AI scores measure different things, so the report shows each one on its own, side by side. The headline POKPOK Brand Perception Score weighs them 60/40 (0.6 × HI + 0.4 × AI). The five AI metrics are separate from the 17 brand perception markers.
+    The HI and AI scores measure different things, so the report shows each one on its own, side by side. The headline POKPOK Brand Perception Score combines them and adds the alignment of the 17 markers: 0.4 × HI + 0.6 × AI + 0.2 × alignment, at most 100. Example: HI 67, AI 79 and alignment 57% give 86. Every report completed after 2 December 2026 uses this formula. Reports completed before 3 November 2026 use the earlier one, 0.6 × HI + 0.4 × AI. Reports completed between those dates use either one. Each report stores the formula it was scored with and keeps its score. The five AI metrics are separate from the 17 brand perception markers.
   </Note>
 </div>
 
