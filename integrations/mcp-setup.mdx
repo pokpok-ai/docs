@@ -1,11 +1,11 @@
 ---
 title: "Add PokPok to Claude and ChatGPT"
 sidebarTitle: "MCP Setup"
-description: "Step-by-step: add PokPok as a custom connector in Claude or a custom MCP server in ChatGPT, then sign in with your PokPok email and password."
+description: "Step-by-step: add PokPok version 7 as a custom connector in Claude, a custom MCP server in ChatGPT, or a server in Claude Code, then sign in with your PokPok email and password."
 ---
 
 <div className="pok-lead">
-  Each app gets its **own address** — the Claude one ends in `/private`, the ChatGPT one does not. Paste the right one, sign in with your PokPok email and password, and start a new chat. About two minutes per app.
+  Each app gets its **own address**: the Claude one ends in `/private`, the ChatGPT one does not. Paste the right one, sign in with your PokPok email and password when asked, and start a new chat. About two minutes per app.
 </div>
 
 <div className="pok-band">
@@ -15,10 +15,14 @@ description: "Step-by-step: add PokPok as a custom connector in Claude or a cust
 
   | App | Address |
   |---|---|
-  | Claude | `https://auth.pokpok.ai/functions/v1/pokpok-mcp-v6/private` |
-  | ChatGPT | `https://auth.pokpok.ai/functions/v1/pokpok-mcp-v6` |
+  | Claude | `https://auth.pokpok.ai/functions/v1/pokpok-plugin-7/private` |
+  | ChatGPT | `https://auth.pokpok.ai/functions/v1/pokpok-plugin-7` |
 
   Public reports work without signing in. To see the reports on your own account, sign in with your PokPok email and password when the app asks.
+
+  <Note>
+    Already using an older POKPOK connector (an address ending in `pokpok-mcp-v6`)? Add this one next to it, then switch the old one off so only one POKPOK answers.
+  </Note>
 </div>
 
 <div className="pok-band pok-band--yellow">
@@ -31,7 +35,7 @@ description: "Step-by-step: add PokPok as a custom connector in Claude or a cust
       Open **Settings** → **Connectors** and click **Add custom connector**.
     </Step>
     <Step title="Name and address">
-      Name: `POKPOK`. Address: `https://auth.pokpok.ai/functions/v1/pokpok-mcp-v6/private`. Click **Add**.
+      Name: `POKPOK`. Address: `https://auth.pokpok.ai/functions/v1/pokpok-plugin-7/private`. Click **Add**.
     </Step>
     <Step title="Connect and sign in">
       Click **Connect** next to POKPOK. A pokpok.ai page opens: sign in with your PokPok **email and password**, then click **Allow** on the permission page. The page closes and POKPOK shows as connected.
@@ -42,10 +46,28 @@ description: "Step-by-step: add PokPok as a custom connector in Claude or a cust
   </Steps>
 
   <Tip>
-    Sign in with email and password, not the Google button: the Google route ends on the pokpok.ai home page instead of coming back. If that happens, close the tab and click **Connect** again — you are already signed in.
+    Sign in with email and password, not the Google button: the Google route ends on the pokpok.ai home page instead of coming back. If that happens, close the tab and click **Connect** again. You are already signed in.
   </Tip>
 
   If you do not see **Add custom connector**, your Claude workspace owner has to allow custom connectors first.
+
+  <h3>Claude Code (terminal, desktop app or code editor)</h3>
+
+  <Steps>
+    <Step title="Add the server">
+      In a terminal, run:
+
+      ```bash
+      claude mcp add --transport http pokpok https://auth.pokpok.ai/functions/v1/pokpok-plugin-7/private
+      ```
+    </Step>
+
+    <Step title="Sign in">
+      In Claude Code type `/mcp`, pick **pokpok** and choose **Authenticate**. A pokpok.ai page opens: sign in with your PokPok **email and password**, then click **Allow**.
+    </Step>
+  </Steps>
+
+  The terminal cannot draw the PokPok page. You get the same answer in words.
 </div>
 
 <div className="pok-band">
@@ -58,24 +80,26 @@ description: "Step-by-step: add PokPok as a custom connector in Claude or a cust
       Go to **chatgpt.com/plugins** and click **Add** (top right) → **Add custom MCP server**. If that option is not there, open **Settings**, turn on **Developer mode** and come back.
     </Step>
     <Step title="Fill in the server">
-      Name: `POKPOK`. Address: `https://auth.pokpok.ai/functions/v1/pokpok-mcp-v6`. Authentication: **OAuth** (if it asks).
+      Name: `POKPOK`. Server address: `https://auth.pokpok.ai/functions/v1/pokpok-plugin-7`. Authentication: **OAuth** (if it asks).
     </Step>
     <Step title="Create it">
       Accept the warning ("I understand and want to continue") and click **Create**.
     </Step>
     <Step title="Connect and sign in">
-      A pokpok.ai page opens. Sign in with your PokPok **email and password** (not Google), then click **Allow**.
+      A pokpok.ai page opens. Sign in with your PokPok **email and password** (not Google), then click **Allow**. Public reports work even if you skip this.
     </Step>
     <Step title="Select it in a new chat">
-      Start a **new chat** and select **POKPOK** in the message box. If you see older POKPOK entries, select only this one.
+      Start a **new chat**, type `@` and pick **POKPOK**. If you see older POKPOK entries, select only this one.
     </Step>
   </Steps>
+
+  If your ChatGPT is a company workspace, an admin may have to allow custom servers first.
 
   <h3>ChatGPT desktop app (the "MCP servers" page)</h3>
 
   <Steps>
     <Step title="Add the server">
-      Open the app's **Settings** → **MCP servers** → **Add server**. Name: `pokpok`. Type: **Streamable HTTP**. URL: `https://auth.pokpok.ai/functions/v1/pokpok-mcp-v6`.
+      Open the app's **Settings** → **MCP servers** → **Add server**. Name: `pokpok`. Type: **Streamable HTTP**. URL: `https://auth.pokpok.ai/functions/v1/pokpok-plugin-7`.
     </Step>
     <Step title="Save">
       Leave the token and headers empty and click **Save**.
@@ -94,7 +118,13 @@ description: "Step-by-step: add PokPok as a custom connector in Claude or a cust
 
   <h2>Ask about a public report first</h2>
 
-  In a new chat with POKPOK selected, ask: **"Show Georganics with POKPOK."** Georganics has a public report, so this works signed in or not. You should see a PokPok page with key numbers, the brand card and the five uncomfortable truths.
+  In a new chat with POKPOK selected, ask: **"How do people and AI read Georganics?"** Georganics has a public report, so this works signed in or not. You should see the PokPok brand card with its key numbers inside the chat, and a short answer in words beside it.
+
+  Then try:
+
+  - **"Who has the highest AI scores in POKPOK?"** A ranking chart.
+  - **"Compare Georganics and Dragon Rouge."** Both brands side by side.
+  - **"How is our brand doing?"** Your own brand, after you sign in.
 
   <AccordionGroup>
     <Accordion title="A plain text answer, no PokPok page">
@@ -107,10 +137,10 @@ description: "Step-by-step: add PokPok as a custom connector in Claude or a cust
       Start a new chat. An open chat can keep an older version of the page.
     </Accordion>
     <Accordion title="PokPok stopped working after you signed out on pokpok.ai">
-      Signing out on pokpok.ai also disconnects Claude and ChatGPT. Reconnect and sign in again — and don't press **Sign out** on pokpok.ai while you use PokPok in a chat.
+      Signing out on pokpok.ai also disconnects Claude and ChatGPT. Reconnect and sign in again, and don't press **Sign out** on pokpok.ai while you use PokPok in a chat.
     </Accordion>
     <Accordion title="You want to know which version is live">
-      Open `https://auth.pokpok.ai/functions/v1/pokpok-mcp-v6` in a browser: it shows the version and when it was built.
+      Open `https://auth.pokpok.ai/functions/v1/pokpok-plugin-7` in a browser: it shows the version number.
     </Accordion>
   </AccordionGroup>
 </div>
