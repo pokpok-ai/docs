@@ -5,18 +5,18 @@ description: "Step-by-step: add PokPok as a custom connector in Claude or a cust
 ---
 
 <div className="pok-lead">
-  Paste the address for your app, sign in with your PokPok account when you want your own reports, and start a new chat. About two minutes per app.
+  Paste the address, sign in with your PokPok account when you want your own reports, and start a new chat. About two minutes per app.
 </div>
 
 <div className="pok-band">
   <div className="pok-label">01 // The address</div>
 
-  <h2>One address for Claude, one for ChatGPT</h2>
+  <h2>One address for Claude and ChatGPT</h2>
 
   | App | Address |
   |---|---|
   | Claude | `https://mcp.pokpok.ai/mcp` |
-  | ChatGPT | `https://auth.pokpok.ai/functions/v1/pokpok-mcp-v6` |
+  | ChatGPT | `https://mcp.pokpok.ai/mcp` |
 
   Public reports work without signing in. To see the reports on your own account, sign in with your PokPok account when the app asks.
 </div>
@@ -84,7 +84,7 @@ description: "Step-by-step: add PokPok as a custom connector in Claude or a cust
       Go to **chatgpt.com/plugins** and click **Add** (top right) → **Add custom MCP server**. If that option is not there, open **Settings**, turn on **Developer mode** and come back.
     </Step>
     <Step title="Fill in the server">
-      Name: `POKPOK`. Address: `https://auth.pokpok.ai/functions/v1/pokpok-mcp-v6`. Authentication: **OAuth** (if it asks).
+      Name: `POKPOK`. Address: `https://mcp.pokpok.ai/mcp`. Authentication: **OAuth** (if it asks).
     </Step>
     <Step title="Create it">
       Accept the warning ("I understand and want to continue") and click **Create**.
@@ -101,7 +101,7 @@ description: "Step-by-step: add PokPok as a custom connector in Claude or a cust
 
   <Steps>
     <Step title="Add the server">
-      Open the app's **Settings** → **MCP servers** → **Add server**. Name: `pokpok`. Type: **Streamable HTTP**. URL: `https://auth.pokpok.ai/functions/v1/pokpok-mcp-v6`.
+      Open the app's **Settings** → **MCP servers** → **Add server**. Name: `pokpok`. Type: **Streamable HTTP**. URL: `https://mcp.pokpok.ai/mcp`.
     </Step>
     <Step title="Save">
       Leave the token and headers empty and click **Save**.
@@ -136,7 +136,7 @@ description: "Step-by-step: add PokPok as a custom connector in Claude or a cust
       Signing out on pokpok.ai signs out that browser only; Claude and ChatGPT stay connected. To end the connection in Claude or ChatGPT, disconnect POKPOK there.
     </Accordion>
     <Accordion title="You want to know which version is live">
-      For ChatGPT, open `https://auth.pokpok.ai/functions/v1/pokpok-mcp-v6` in a browser: it shows the version and when it was built.
+      Open `https://mcp.pokpok.ai/mcp` in a browser: it shows the version and when it was built.
     </Accordion>
   </AccordionGroup>
 </div>
