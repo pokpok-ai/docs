@@ -52,11 +52,12 @@ description: "Example questions that work today on PokPok's public reports and c
       - "What does alignment percent mean? (with POKPOK)"
 
     </Accordion>
-    <Accordion title="Questions the other tools don't shape">
+    <Accordion title="In Claude: the checklist and the files AI engines read">
 
-      - "List the brands with an overall score over 70 measured since August (with POKPOK)."
+      - "Show the AI visibility checklist for pokpok.ai (with POKPOK)."
+      - "Write an llms.txt for pokpok.ai (with POKPOK)."
 
-      Not signed in, this reads public reports only.
+      PokPok reads the website's public pages for this and changes nothing on the site.
 
     </Accordion>
   </AccordionGroup>
@@ -100,7 +101,7 @@ description: "Example questions that work today on PokPok's public reports and c
   |---|---|
   | Where numbers come from | PokPok's stored reports; each answer says when the report was measured |
   | Changing report data | Not possible from the chat; a shareable page is the only thing PokPok stores |
-  | Rows per table question | 50 by default, at most 200 per call; ask for the next rows to see more |
+  | Long answers | An answer too long for one reply says how to get the rest: ask for the next part |
   | People score and AI score | Two separate 0–100 scales, each reported on its own |
   | A part the report lacks | The answer says so; PokPok does not fill it in |
 
@@ -114,7 +115,7 @@ description: "Example questions that work today on PokPok's public reports and c
 
   <h2>Add PokPok first</h2>
 
-  <p>Claude and ChatGPT each need their own address and a sign-in with your PokPok email and password.</p>
+  <p>Paste one address per app, and sign in with your PokPok account when you want your own reports.</p>
 
   <a className="pok-button" href="/integrations/mcp-setup">MCP Setup →</a>
 </div>

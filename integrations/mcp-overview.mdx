@@ -47,12 +47,12 @@ description: "Add PokPok to Claude or ChatGPT and ask about a brand: the chat sh
   | You are | You can read |
   |---|---|
   | Not signed in | Every public PokPok report |
-  | Signed in with your PokPok email and password | Public reports plus the reports your account ordered; "our brand" opens your own report |
+  | Signed in with your PokPok account | Public reports plus the reports your account ordered; "our brand" opens your own report |
 
   Tracking how often AI answers name your brand, and making a shareable page, both need sign-in.
 
   <Note>
-    Signing out on pokpok.ai also disconnects PokPok in Claude and ChatGPT. Stay signed in on the site while you use it in a chat.
+    Signing out on pokpok.ai does not end the connection in Claude or ChatGPT. To end it, disconnect POKPOK in the app.
   </Note>
 </div>
 
@@ -77,13 +77,44 @@ description: "Add PokPok to Claude or ChatGPT and ask about a brand: the chat sh
       <p className="pok-tile__note">See [Scoring](/concepts/scoring).</p>
     </div>
     <div className="pok-tile">
-      <h3>Large lists come in pages</h3>
-      <p>A table question returns 50 rows by default and at most 200 per call; ask for the next rows to see more.</p>
+      <h3>Long answers come in parts</h3>
+      <p>When an answer is too long for one reply, it says how to get the rest: ask for the next part.</p>
     </div>
   </div>
 
   <AccordionGroup>
-    <Accordion title="The 15 PokPok tools your assistant can call">
+    <Accordion title="The 23 PokPok tools in Claude">
+
+      | Tool | What it gives |
+      |---|---|
+      | `pokpok_brand_report` | One brand's report: scores, the five people metrics, the five AI metrics, the 17 markers, alignment, the five truths, the fixes, who AI names instead |
+      | `pokpok_compare` | Two to ten brands side by side |
+      | `pokpok_find` | Which reports and studies exist for a name, website, Amazon listing or category |
+      | `pokpok_my_reports` | The reports your account ordered or was given (needs sign-in) |
+      | `pokpok_catalog` | What PokPok measures: products, category studies, market averages |
+      | `pokpok_listing_report` | One Amazon listing against the brand's own website |
+      | `pokpok_category_report` | A category study: who leads, what is crowded, what nobody claims, its five truths |
+      | `pokpok_define` | What each marker, metric and scale means |
+      | `pokpok_explain_metric` | One score, metric or marker explained in plain words, with the brand's own number |
+      | `pokpok_explain_topic` | A topic from these docs explained: how PokPok works, the 17 markers, scoring |
+      | `pokpok_checklist` | The AI visibility checklist, graded for a brand |
+      | `pokpok_site_files` | The files AI engines read, written for one website: llms.txt, robots.txt, sitemap, schema, FAQ text |
+      | `pokpok_show` | A PokPok page drawn inside the chat |
+      | `pokpok_page` | A shareable web page in PokPok's design, with its address (needs sign-in) |
+      | `pokpok_geo_brands` | The brands your account tracks |
+      | `pokpok_brands_overview` | How often AI names each tracked brand, side by side |
+      | `pokpok_visibility` | How often AI answers name a tracked brand over a period, per engine |
+      | `pokpok_citations` | Which websites and pages AI engines cite for a tracked brand's questions |
+      | `pokpok_geo_questions` | Each tracked buyer question and how often AI named the brand |
+      | `pokpok_geo_competitors` | The competitors tracked for the brand |
+      | `pokpok_geo_searches` | The web searches AI engines ran while answering |
+      | `pokpok_mentions_check` | How many answers name each brand you list |
+      | `pokpok_ai_answers` | The newest AI answer to each tracked question, in full |
+
+      The last nine read the AI visibility tracker, for the brands your account tracks, and need sign-in.
+
+    </Accordion>
+    <Accordion title="The 15 PokPok tools in ChatGPT">
 
       | Tool | What it gives |
       |---|---|
@@ -112,7 +143,7 @@ description: "Add PokPok to Claude or ChatGPT and ask about a brand: the chat sh
 
   <h2>Add PokPok to Claude or ChatGPT</h2>
 
-  <p>Two addresses, one per app, and a sign-in with your PokPok email and password. About two minutes per app.</p>
+  <p>One address to paste per app, and a sign-in with your PokPok account when you want your own reports. About two minutes per app.</p>
 
   <a className="pok-button" href="/integrations/mcp-setup">MCP Setup →</a>
 </div>
